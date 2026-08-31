@@ -9,6 +9,7 @@ import {
   ParsedRule,
   ResolvedDmnModuleOptions,
 } from '../interfaces';
+import { cloneContext, cloneOutputValue } from '../utils/clone';
 
 interface ResolvedInput {
   name: string;
@@ -39,6 +40,20 @@ export class DmnEvaluatorService {
     context: EvaluationContext,
     alreadyEvaluated: Record<string, boolean> = {},
   ): EvaluationResult {
+    return this.evaluateInternal(decisionId, decisions, cloneContext(context), alreadyEvaluated);
+  }
+
+  /**
+   * Recursion entry point. Unlike {@link evaluateDecision} this mutates the
+   * context it is given — that accumulation is how a DRG feeds required
+   * decisions' outputs into the decisions that depend on them.
+   */
+  protected evaluateInternal(
+    decisionId: string,
+    decisions: ParsedDecisions,
+    context: EvaluationContext,
+    alreadyEvaluated: Record<string, boolean>,
+  ): EvaluationResult {
     const decision = decisions[decisionId];
     if (decision === undefined) {
       throw new Error(`No such decision "${decisionId}"`);
@@ -48,7 +63,7 @@ export class DmnEvaluatorService {
       if (alreadyEvaluated[requiredId]) {
         continue;
       }
-      const requiredResult = this.evaluateDecision(
+      const requiredResult = this.evaluateInternal(
         requiredId,
         decisions,
         context,
@@ -223,7 +238,11 @@ export class DmnEvaluatorService {
     const output: EvaluationContext = {};
     for (let i = 0; i < rule.outputValues.length; i++) {
       const value = rule.outputValues[i];
-      this.setOrAddValue(outputNames[i], output, value === null ? undefined : value);
+      this.setOrAddValue(
+        outputNames[i],
+        output,
+        value === null ? undefined : cloneOutputValue(value),
+      );
     }
     return output;
   }

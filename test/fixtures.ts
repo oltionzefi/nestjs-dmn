@@ -256,3 +256,59 @@ export const BROKEN_FEEL_DMN = `<?xml version="1.0" encoding="UTF-8"?>
     </decisionTable>
   </decision>
 </definitions>`;
+
+export const OBJECT_OUTPUT_DMN = `<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" id="d" name="DRD" namespace="https://example.com/dmn">
+  <decision id="perks" name="Perks">
+    <decisionTable id="dt" hitPolicy="FIRST">
+      <input id="i1" label="Tier"><inputExpression id="ie1" typeRef="string"><text>tier</text></inputExpression></input>
+      <output id="o1" name="benefits" typeRef="string" />
+      <rule id="r1">
+        <inputEntry id="r1i1"><text>"gold"</text></inputEntry>
+        <outputEntry id="r1o1"><text>{"lounge":true,"bags":2}</text></outputEntry>
+      </rule>
+      <rule id="r2">
+        <inputEntry id="r2i1"><text></text></inputEntry>
+        <outputEntry id="r2o1"><text>{"lounge":false,"bags":0}</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>`;
+
+export const TWO_DECISION_DMN = `<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" id="d" name="DRD" namespace="https://example.com/dmn">
+  <decision id="bucket" name="Bucket">
+    <decisionTable id="dt1" hitPolicy="UNIQUE">
+      <input id="i1" label="Score"><inputExpression id="ie1" typeRef="integer"><text>score</text></inputExpression></input>
+      <output id="o1" name="tier" typeRef="string" />
+      <rule id="r1"><inputEntry id="r1i1"><text>&lt; 50</text></inputEntry><outputEntry id="r1o1"><text>"low"</text></outputEntry></rule>
+      <rule id="r2"><inputEntry id="r2i1"><text>&gt;= 50</text></inputEntry><outputEntry id="r2o1"><text>"high"</text></outputEntry></rule>
+    </decisionTable>
+  </decision>
+  <decision id="label" name="Label">
+    <decisionTable id="dt2" hitPolicy="FIRST">
+      <input id="i2" label="Score"><inputExpression id="ie2" typeRef="integer"><text>score</text></inputExpression></input>
+      <output id="o2" name="badge" typeRef="string" />
+      <rule id="r3"><inputEntry id="r3i1"><text>&gt;= 90</text></inputEntry><outputEntry id="r3o1"><text>"star"</text></outputEntry></rule>
+      <rule id="r4"><inputEntry id="r4i1"><text></text></inputEntry><outputEntry id="r4o1"><text>"none"</text></outputEntry></rule>
+    </decisionTable>
+  </decision>
+</definitions>`;
+
+export const NO_DECISION_DMN = `<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" id="empty" name="Empty" namespace="https://example.com/dmn">
+</definitions>`;
+
+export const GAPPED_DMN = `<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" id="d" name="DRD" namespace="https://example.com/dmn">
+  <decision id="gapped" name="Gapped">
+    <decisionTable id="dt" hitPolicy="UNIQUE">
+      <input id="i1" label="Score"><inputExpression id="ie1" typeRef="integer"><text>score</text></inputExpression></input>
+      <output id="o1" name="grade" typeRef="string" />
+      <rule id="r1">
+        <inputEntry id="r1i1"><text>[0..10]</text></inputEntry>
+        <outputEntry id="r1o1"><text>"pass"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>`;

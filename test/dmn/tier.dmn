@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" id="sub" name="Tier" namespace="https://example.com/tier">
+  <decision id="tier" name="Subscription tier">
+    <decisionTable id="dt" hitPolicy="FIRST">
+      <input id="i1" label="Minutes"><inputExpression id="ie1" typeRef="integer"><text>monthlyMinutes</text></inputExpression></input>
+      <input id="i2" label="Country"><inputExpression id="ie2" typeRef="string"><text>country</text></inputExpression></input>
+      <output id="o1" name="plan" typeRef="string" />
+      <output id="o2" name="discount" typeRef="number" />
+      <rule id="r1">
+        <inputEntry id="r1i1"><text>&gt;= 1500</text></inputEntry>
+        <inputEntry id="r1i2"><text></text></inputEntry>
+        <outputEntry id="r1o1"><text>"power"</text></outputEntry>
+        <outputEntry id="r1o2"><text>0.2</text></outputEntry>
+      </rule>
+      <rule id="r2">
+        <inputEntry id="r2i1"><text>[300..1500[</text></inputEntry>
+        <inputEntry id="r2i2"><text>not("XX")</text></inputEntry>
+        <outputEntry id="r2o1"><text>"standard"</text></outputEntry>
+        <outputEntry id="r2o2"><text>0</text></outputEntry>
+      </rule>
+      <rule id="r3">
+        <inputEntry id="r3i1"><text></text></inputEntry>
+        <inputEntry id="r3i2"><text></text></inputEntry>
+        <outputEntry id="r3o1"><text>"trial"</text></outputEntry>
+        <outputEntry id="r3o2"><text>0</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>

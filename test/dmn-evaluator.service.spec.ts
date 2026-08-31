@@ -16,6 +16,7 @@ import {
   DRG_WITH_REQUIRED_DECISION_DMN,
   FIRST_PRICING_DMN,
   NESTED_OUTPUT_DMN,
+  OBJECT_OUTPUT_DMN,
   UNIQUE_DMN,
 } from './fixtures';
 
@@ -229,13 +230,64 @@ describe('DmnEvaluatorService', () => {
   });
 
   describe('idempotency of context', () => {
-    it('mutates only the passed-in context for DRG decisions, not a clone', async () => {
+    it('leaves the caller context untouched for DRG decisions', async () => {
       const { parser, evaluator } = await buildBundle();
       const decisions: ParsedDecisions = await parser.parseDmnXml(DRG_WITH_REQUIRED_DECISION_DMN);
       const context = { score: 90 };
+      const result = evaluator.evaluateDecision('discount', decisions, context);
+      // The upstream decision's output lands in the result, never in the caller's object.
+      expect(context).toEqual({ score: 90 });
+      expect(context).not.toHaveProperty('tier');
+      expect(result).toBeDefined();
+    });
+
+    it('does not mutate nested values in the caller context', async () => {
+      const { parser, evaluator } = await buildBundle();
+      const decisions = await parser.parseDmnXml(DRG_WITH_REQUIRED_DECISION_DMN);
+      const nested = { deep: { touched: false } };
+      const context = { score: 90, ...nested };
       evaluator.evaluateDecision('discount', decisions, context);
-      // The upstream decision should have written the tier into the same context object.
-      expect(context).toMatchObject({ score: 90, tier: 'high' });
+      expect(nested.deep.touched).toBe(false);
+    });
+
+    it('is repeatable — the same context yields the same result twice', async () => {
+      const { parser, evaluator } = await buildBundle();
+      const decisions = await parser.parseDmnXml(DRG_WITH_REQUIRED_DECISION_DMN);
+      const context = { score: 90 };
+      const first = evaluator.evaluateDecision('discount', decisions, context);
+      const second = evaluator.evaluateDecision('discount', decisions, context);
+      expect(second).toEqual(first);
+    });
+  });
+
+  describe('parsed-table isolation', () => {
+    it('does not leak a mutated result back into the parsed decision table', async () => {
+      const { parser, evaluator } = await buildBundle();
+      const decisions = await parser.parseDmnXml(OBJECT_OUTPUT_DMN);
+
+      const first = evaluator.evaluateDecision('perks', decisions, { tier: 'gold' }) as {
+        benefits: { lounge: boolean; bags: number };
+      };
+      expect(first.benefits).toEqual({ lounge: true, bags: 2 });
+
+      first.benefits.bags = 99;
+
+      const second = evaluator.evaluateDecision('perks', decisions, { tier: 'gold' }) as {
+        benefits: { lounge: boolean; bags: number };
+      };
+      expect(second.benefits).toEqual({ lounge: true, bags: 2 });
+    });
+
+    it('hands out a distinct object per evaluation', async () => {
+      const { parser, evaluator } = await buildBundle();
+      const decisions = await parser.parseDmnXml(OBJECT_OUTPUT_DMN);
+      const a = evaluator.evaluateDecision('perks', decisions, { tier: 'gold' }) as {
+        benefits: unknown;
+      };
+      const b = evaluator.evaluateDecision('perks', decisions, { tier: 'gold' }) as {
+        benefits: unknown;
+      };
+      expect(a.benefits).not.toBe(b.benefits);
     });
   });
 });

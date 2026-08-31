@@ -1,6 +1,10 @@
 import { DmnHitPolicy } from 'dmn-moddle';
 
+import { DmnLoadErrorPolicy, DmnNoMatchPolicy } from './interfaces';
+
 export const DMN_MODULE_OPTIONS = Symbol('DMN_MODULE_OPTIONS');
+
+export const DMN_SOURCE_PROVIDER = Symbol('DMN_SOURCE_PROVIDER');
 
 export const DEFAULT_SUPPORTED_HIT_POLICIES: ReadonlyArray<DmnHitPolicy> = [
   'FIRST',
@@ -21,3 +25,11 @@ export function defaultOutputCellParser(text: string): unknown {
     return text;
   }
 }
+
+export const DEFAULT_ADHOC_CACHE_SIZE = 100;
+
+export const DEFAULT_ON_LOAD_ERROR: DmnLoadErrorPolicy = 'warn';
+
+export const DEFAULT_ON_NO_MATCH: DmnNoMatchPolicy = 'empty';
+
+export const DEFAULT_AUTO_LOAD = true;

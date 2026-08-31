@@ -9,6 +9,8 @@ import {
   DmnModule,
   DmnModuleOptions,
   DmnParserService,
+  DmnRegistryService,
+  DmnService,
   ResolvedDmnModuleOptions,
 } from '../src';
 import { FIRST_PRICING_DMN, UNIQUE_DMN } from './fixtures';
@@ -154,6 +156,81 @@ describe('DmnModule', () => {
 
       expect(optsA.supportedHitPolicies).toEqual(new Set(['UNIQUE']));
       expect(optsB.supportedHitPolicies).toEqual(new Set(['FIRST']));
+    });
+  });
+
+  describe('new option defaults', () => {
+    it('populates every new option with a default', async () => {
+      const moduleRef = await Test.createTestingModule({
+        imports: [DmnModule.forRoot()],
+      }).compile();
+      const options = moduleRef.get<ResolvedDmnModuleOptions>(DMN_MODULE_OPTIONS);
+      expect(options.decisions).toEqual([]);
+      expect(options.basePath).toBe(process.cwd());
+      expect(options.onLoadError).toBe('warn');
+      expect(options.adhocCacheSize).toBe(100);
+      expect(options.onNoMatch).toBe('empty');
+    });
+
+    it('honours explicit overrides', async () => {
+      const moduleRef = await Test.createTestingModule({
+        imports: [
+          DmnModule.forRoot({
+            basePath: '/tmp/dmn',
+            onLoadError: 'throw',
+            adhocCacheSize: 0,
+            onNoMatch: 'null',
+          }),
+        ],
+      }).compile();
+      const options = moduleRef.get<ResolvedDmnModuleOptions>(DMN_MODULE_OPTIONS);
+      expect(options.basePath).toBe('/tmp/dmn');
+      expect(options.onLoadError).toBe('throw');
+      expect(options.adhocCacheSize).toBe(0);
+      expect(options.onNoMatch).toBe('null');
+    });
+  });
+
+  describe('isGlobal', () => {
+    it('is not global by default', () => {
+      expect(DmnModule.forRoot().global).toBe(false);
+    });
+
+    it('is global when asked', () => {
+      expect(DmnModule.forRoot({ isGlobal: true }).global).toBe(true);
+    });
+
+    it('is global from forRootAsync when asked', () => {
+      expect(
+        DmnModule.forRootAsync({ isGlobal: true, useFactory: (): DmnModuleOptions => ({}) }).global,
+      ).toBe(true);
+    });
+  });
+
+  describe('provider surface', () => {
+    it('exposes all four services', async () => {
+      const moduleRef = await Test.createTestingModule({
+        imports: [DmnModule.forRoot()],
+      }).compile();
+      await moduleRef.init();
+      expect(moduleRef.get(DmnService)).toBeInstanceOf(DmnService);
+      expect(moduleRef.get(DmnRegistryService)).toBeInstanceOf(DmnRegistryService);
+      expect(moduleRef.get(DmnParserService)).toBeInstanceOf(DmnParserService);
+      expect(moduleRef.get(DmnEvaluatorService)).toBeInstanceOf(DmnEvaluatorService);
+    });
+
+    it('loads decisions configured through forRootAsync', async () => {
+      const moduleRef = await Test.createTestingModule({
+        imports: [
+          DmnModule.forRootAsync({
+            useFactory: (): DmnModuleOptions => ({
+              decisions: [{ name: 'scoring', xml: UNIQUE_DMN }],
+            }),
+          }),
+        ],
+      }).compile();
+      await moduleRef.init();
+      expect(moduleRef.get(DmnService).names()).toEqual(['scoring']);
     });
   });
 });
