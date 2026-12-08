@@ -13,7 +13,6 @@
     "forceConsistentCasingInFileNames": true,
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
-    "moduleResolution": "node16",
     "types": ["node", "jest"]
   },
   "include": ["src/**/*", "test/**/*"],
