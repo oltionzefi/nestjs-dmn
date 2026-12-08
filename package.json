@@ -1,7 +1,7 @@
 {
   "name": "@oltionzefi/nestjs-dmn",
   "version": "1.1.0",
-  "description": "Lightweight DMN 1.3 parser and evaluator for NestJS — built on dmn-moddle and feelin.",
+  "description": "Lightweight DMN 1.3 parser and evaluator for NestJS \u2014 built on dmn-moddle and feelin.",
   "license": "MIT",
   "author": {
     "name": "Oltion Zefi",
@@ -36,11 +36,12 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "clean": "rimraf dist",
-    "format": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\"",
-    "format:write": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
-    "lint": "eslint \"src/**/*.ts\" \"test/**/*.ts\"",
+    "format": "biome format",
+    "format:write": "biome format --write",
+    "lint": "biome lint",
     "test": "jest",
-    "prepublishOnly": "npm run clean && npm run build"
+    "prepublishOnly": "npm run clean && npm run build",
+    "check": "biome check"
   },
   "peerDependencies": {
     "@nestjs/common": "^10 || ^11",
@@ -51,18 +52,13 @@
     "feelin": "^8.3.1"
   },
   "devDependencies": {
-    "@eslint/js": "^9.0.0",
+    "@biomejs/biome": "2.6.10",
     "@nestjs/common": "^11.0.0",
     "@nestjs/config": "^4.0.0",
     "@nestjs/testing": "^11.0.0",
     "@types/jest": "^30.0.0",
     "@types/node": "^22.0.0",
-    "@typescript-eslint/eslint-plugin": "^8.0.0",
-    "@typescript-eslint/parser": "^8.0.0",
-    "eslint": "^9.0.0",
-    "eslint-config-prettier": "^10.0.0",
     "jest": "^30.5.2",
-    "prettier": "^3.0.0",
     "reflect-metadata": "^0.2.0",
     "rimraf": "^6.1.4",
     "rxjs": "^7.8.0",

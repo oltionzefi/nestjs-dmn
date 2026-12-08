@@ -4,7 +4,7 @@ import { Test } from '@nestjs/testing';
 import {
   DmnDuplicateSourceError,
   DmnModule,
-  DmnModuleOptions,
+  type DmnModuleOptions,
   DmnRegistryService,
   DmnSourceLoadError,
 } from '../src';

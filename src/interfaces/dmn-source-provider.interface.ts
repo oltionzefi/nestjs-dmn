@@ -1,6 +1,6 @@
-import { InjectionToken, ModuleMetadata, Type } from '@nestjs/common';
+import type { FactoryProvider, InjectionToken, ModuleMetadata, Type } from '@nestjs/common';
 
-import { DmnDecisionSource } from './dmn-decision-source.interface';
+import type { DmnDecisionSource } from './dmn-decision-source.interface';
 
 /**
  * Supplies DMN sources from somewhere the module cannot reach on its own — a
@@ -28,10 +28,8 @@ export type DmnSourceProviderOptions =
   | { useClass: Type<DmnSourceProvider>; useExisting?: never; useFactory?: never }
   | { useExisting: InjectionToken; useClass?: never; useFactory?: never }
   | {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      useFactory: (...args: any[]) => DmnSourceProvider | Promise<DmnSourceProvider>;
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      inject?: any[];
+      useFactory: FactoryProvider<DmnSourceProvider>['useFactory'];
+      inject?: FactoryProvider['inject'];
       useClass?: never;
       useExisting?: never;
     };

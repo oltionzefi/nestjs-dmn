@@ -1,8 +1,8 @@
-import { ModuleMetadata } from '@nestjs/common';
-import { DmnHitPolicy } from 'dmn-moddle';
+import type { FactoryProvider, ModuleMetadata } from '@nestjs/common';
+import type { DmnHitPolicy } from 'dmn-moddle';
 
-import { DmnDecisionSource } from './dmn-decision-source.interface';
-import {
+import type { DmnDecisionSource } from './dmn-decision-source.interface';
+import type {
   DmnDecisionsFactory,
   DmnModuleImports,
   DmnSourceProviderOptions,
@@ -121,8 +121,6 @@ export interface DmnModuleAsyncOptions extends Pick<ModuleMetadata, 'imports'> {
 
   /** As {@link DmnModuleOptions.sourceProvider}; needed synchronously. */
   sourceProvider?: DmnSourceProviderOptions;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  useFactory: (...args: any[]) => Promise<DmnModuleOptions> | DmnModuleOptions;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  inject?: any[];
+  useFactory: FactoryProvider<DmnModuleOptions>['useFactory'];
+  inject?: FactoryProvider['inject'];
 }

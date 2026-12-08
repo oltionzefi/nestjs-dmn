@@ -1,4 +1,4 @@
-import { DynamicModule, Module, Provider } from '@nestjs/common';
+import { type DynamicModule, Module, type Provider } from '@nestjs/common';
 
 import {
   DEFAULT_ADHOC_CACHE_SIZE,
@@ -11,7 +11,7 @@ import {
   defaultLabelToVariableName,
   defaultOutputCellParser,
 } from './dmn.constants';
-import {
+import type {
   DmnModuleAsyncOptions,
   DmnModuleOptions,
   DmnSourceProviderOptions,

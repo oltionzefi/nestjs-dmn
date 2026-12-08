@@ -8,12 +8,12 @@ import {
   DmnEvaluationError,
   DmnHitPolicyError,
   DmnModule,
-  DmnModuleOptions,
+  type DmnModuleOptions,
   DmnNoMatchError,
   DmnParserService,
   DmnService,
   DmnUnknownDecisionError,
-  EvaluationContext,
+  type EvaluationContext,
 } from '../src';
 import { BROKEN_FEEL_DMN, COLLECT_DMN, GAPPED_DMN, TWO_DECISION_DMN, UNIQUE_DMN } from './fixtures';
 

@@ -1,4 +1,4 @@
-import { DmnInput } from './parsed-decision.interface';
+import type { DmnInput } from './parsed-decision.interface';
 
 /** Selects which decision inside a named source to evaluate. */
 export interface DmnEvaluateOptions {
