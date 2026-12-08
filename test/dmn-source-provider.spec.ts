@@ -2,13 +2,13 @@ import { Injectable, Logger, Module } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 
 import {
-  DmnDecisionSource,
+  type DmnDecisionSource,
   DmnModule,
-  DmnModuleOptions,
+  type DmnModuleOptions,
   DmnRegistryService,
   DmnService,
   DmnSourceLoadError,
-  DmnSourceProvider,
+  type DmnSourceProvider,
 } from '../src';
 import { COLLECT_DMN, UNIQUE_DMN } from './fixtures';
 

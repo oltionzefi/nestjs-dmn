@@ -7,11 +7,11 @@ import {
   DMN_MODULE_OPTIONS,
   DmnEvaluatorService,
   DmnModule,
-  DmnModuleOptions,
+  type DmnModuleOptions,
   DmnParserService,
   DmnRegistryService,
   DmnService,
-  ResolvedDmnModuleOptions,
+  type ResolvedDmnModuleOptions,
 } from '../src';
 import { FIRST_PRICING_DMN, UNIQUE_DMN } from './fixtures';
 

@@ -3,11 +3,11 @@ import { Test } from '@nestjs/testing';
 import {
   DmnEvaluatorService,
   DmnModule,
-  DmnModuleOptions,
+  type DmnModuleOptions,
   DmnParserService,
-  EvaluationContext,
-  EvaluationResult,
-  ParsedDecisions,
+  type EvaluationContext,
+  type EvaluationResult,
+  type ParsedDecisions,
 } from '../src';
 import {
   AMBIGUOUS_UNIQUE_DMN,
@@ -167,7 +167,7 @@ describe('DmnEvaluatorService', () => {
   describe('configuration', () => {
     it('uses a custom labelToVariableName', async () => {
       const result = await run(
-        { labelToVariableName: (label) => label.replace(/\s+/g, '_').toLowerCase() },
+        { labelToVariableName: (label): string => label.replace(/\s+/g, '_').toLowerCase() },
         UNIQUE_DMN,
         { score: 60 }, // inputExpression "score" wins regardless; we just prove no regression
       );

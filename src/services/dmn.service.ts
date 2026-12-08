@@ -9,7 +9,7 @@ import {
   DmnSourceLoadError,
   DmnUnknownDecisionError,
 } from '../errors';
-import {
+import type {
   DmnDecisionHandle,
   DmnEvaluateOptions,
   DmnInput,
@@ -22,7 +22,7 @@ import { BoundedCache } from '../utils/bounded-cache';
 import { resolvePath } from '../utils/resolve-path';
 import { DmnEvaluatorService } from './dmn-evaluator.service';
 import { DmnParserService } from './dmn-parser.service';
-import { DmnRegistryService, RegistryEntry } from './dmn-registry.service';
+import { DmnRegistryService, type RegistryEntry } from './dmn-registry.service';
 
 /**
  * The entry point for evaluating DMN decisions. Sources are registered under a

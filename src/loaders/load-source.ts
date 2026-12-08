@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { isAbsolute, resolve } from 'node:path';
 
 import { DmnSourceLoadError } from '../errors';
-import { DmnDecisionSource } from '../interfaces';
+import type { DmnDecisionSource } from '../interfaces';
 
 /** Short human-readable identifier for a source, used in error messages. */
 export function sourceLabel(source: DmnDecisionSource): string {

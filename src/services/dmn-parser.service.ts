@@ -1,19 +1,19 @@
 import { Inject, Injectable } from '@nestjs/common';
 import {
-  DmnDecision,
-  DmnDecisionRule,
-  DmnDecisionTable,
-  DmnDefinitions,
-  DmnHitPolicy,
-  DmnInformationRequirement,
-  DmnInputClause,
+  type DmnDecision,
+  type DmnDecisionRule,
+  type DmnDecisionTable,
+  type DmnDefinitions,
+  type DmnHitPolicy,
+  type DmnInformationRequirement,
+  type DmnInputClause,
   DmnModdle,
-  DmnOutputClause,
-  ModdleElement,
+  type DmnOutputClause,
+  type ModdleElement,
 } from 'dmn-moddle';
 
 import { DMN_MODULE_OPTIONS } from '../dmn.constants';
-import {
+import type {
   ParsedDecisionTable,
   ParsedDecisions,
   ParsedRule,

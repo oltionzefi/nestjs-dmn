@@ -1,8 +1,8 @@
-import { Inject, Injectable, Logger, OnModuleInit, Optional } from '@nestjs/common';
+import { Inject, Injectable, Logger, type OnModuleInit, Optional } from '@nestjs/common';
 
 import { DMN_MODULE_OPTIONS, DMN_SOURCE_PROVIDER } from '../dmn.constants';
 import { DmnDecisionNotFoundError, DmnDuplicateSourceError, DmnSourceLoadError } from '../errors';
-import {
+import type {
   DmnDecisionSource,
   DmnSourceProvider,
   ParsedDecisions,

@@ -58,11 +58,8 @@ jobs:
       - name: Audit all dependencies (high and critical)
         run: pnpm audit --audit-level high
 
-      - name: Format check
-        run: pnpm format
-
-      - name: Lint
-        run: pnpm lint
+      - name: Format, lint and import order (Biome)
+        run: pnpm check
 
       - name: Type-check and build
         run: pnpm build

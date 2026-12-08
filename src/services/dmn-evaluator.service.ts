@@ -2,7 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import { unaryTest } from 'feelin';
 
 import { DMN_MODULE_OPTIONS } from '../dmn.constants';
-import {
+import type {
   EvaluationContext,
   EvaluationResult,
   ParsedDecisions,

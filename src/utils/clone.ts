@@ -1,4 +1,4 @@
-import { EvaluationContext } from '../interfaces';
+import type { EvaluationContext } from '../interfaces';
 
 /**
  * Deep-copies an evaluation context so callers never see their own object

@@ -1,6 +1,6 @@
-import { DmnHitPolicy } from 'dmn-moddle';
+import type { DmnHitPolicy } from 'dmn-moddle';
 
-import { DmnLoadErrorPolicy, DmnNoMatchPolicy } from './interfaces';
+import type { DmnLoadErrorPolicy, DmnNoMatchPolicy } from './interfaces';
 
 export const DMN_MODULE_OPTIONS = Symbol('DMN_MODULE_OPTIONS');
 
