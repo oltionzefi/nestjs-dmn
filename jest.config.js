@@ -19,17 +19,25 @@ const ESM_PACKAGES = [
 ];
 const ESM_NAMES = ESM_PACKAGES.join('|');
 
+const swc = [
+  '@swc/jest',
+  {
+    jsc: {
+      parser: { syntax: 'typescript', decorators: true },
+      transform: { legacyDecorator: true, decoratorMetadata: true },
+      target: 'es2022',
+    },
+    module: { type: 'commonjs' },
+  },
+];
+
 module.exports = {
-  preset: 'ts-jest',
   testEnvironment: 'node',
   rootDir: '.',
   testRegex: '\\.spec\\.ts$',
   moduleFileExtensions: ['ts', 'js', 'json'],
   transform: {
-    [nativeEsm ? '^.+\\.ts$' : '^.+\\.[jt]sx?$']: [
-      'ts-jest',
-      { tsconfig: '<rootDir>/tsconfig.json' },
-    ],
+    [nativeEsm ? '^.+\\.ts$' : '^.+\\.[jt]sx?$']: swc,
   },
   ...(!nativeEsm && {
     transformIgnorePatterns: [
