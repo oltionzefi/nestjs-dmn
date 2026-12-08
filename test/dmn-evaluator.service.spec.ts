@@ -188,6 +188,30 @@ describe('DmnEvaluatorService', () => {
     });
   });
 
+  describe('mixed-type comparisons (FEEL: incomparable types never match)', () => {
+    it('does not match a string input against numeric ranges and comparisons', async () => {
+      // UNIQUE_DMN cells: < 50, [50..80[, >= 80
+      const result = await run({}, UNIQUE_DMN, { score: 'abc' });
+      expect(result).toEqual({});
+    });
+
+    it('does not match a string input against a closed numeric range', async () => {
+      const xml = UNIQUE_DMN.replace('[50..80[', '[50..80]');
+      const result = await run({}, xml, { score: 'abc' });
+      expect(result).toEqual({});
+    });
+
+    it('does not match a number input against string comparisons', async () => {
+      const xml = UNIQUE_DMN.replace('&gt;= 80', '&gt;= "b"');
+      const result = await run({}, xml, { score: 85 });
+      expect(result).toEqual({});
+    });
+
+    it('still matches numeric inputs against numeric cells', async () => {
+      expect(await run({}, UNIQUE_DMN, { score: 80 })).toEqual({ tier: 'high' });
+    });
+  });
+
   describe('error semantics', () => {
     it('throws "No such decision" for an unknown decision id', async () => {
       const { parser, evaluator } = await buildBundle();

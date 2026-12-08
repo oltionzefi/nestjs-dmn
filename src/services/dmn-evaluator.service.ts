@@ -11,6 +11,11 @@ import {
 } from '../interfaces';
 import { cloneContext, cloneOutputValue } from '../utils/clone';
 
+/** Unary tests built only from number literals: `>= 80`, `[50..80[`, `< 10, > 20`, `not(5)`. */
+const NUMERIC_ONLY_CELL = /^\s*(?:not\s*\()?[\s\d.,<>=!()[\]-]+$/;
+/** Unary tests built only from string literals: `"a"`, `>= "b"`, `["a".."m"]`, `not("x")`. */
+const STRING_ONLY_CELL = /^\s*(?:not\s*\()?(?:[\s.,<>=!()[\]]|"(?:[^"\\]|\\.)*")+$/;
+
 interface ResolvedInput {
   name: string;
   value: unknown;
@@ -216,13 +221,34 @@ export class DmnEvaluatorService {
     return ctx;
   }
 
+  /**
+   * Whether the input can never match the cell because their types differ.
+   * FEEL makes such comparisons `null` (no match), but feelin 8 treats
+   * incomparable values as equal, so `"abc" >= 80` or `"abc"` in `[50..80]`
+   * would match. Only cells made purely of number literals (or purely of
+   * string literals) are recognised; anything else is left to feelin.
+   */
+  protected isIncomparable(cell: string, probe: unknown): boolean {
+    if (typeof probe === 'string') {
+      return NUMERIC_ONLY_CELL.test(cell) && /\d/.test(cell);
+    }
+    if (typeof probe === 'number') {
+      return STRING_ONLY_CELL.test(cell) && cell.includes('"');
+    }
+    return false;
+  }
+
   protected matchesAllInputs(rule: ParsedRule, resolvedInputs: ResolvedInput[]): boolean {
     for (let i = 0; i < rule.inputValues.length; i++) {
       const cell = rule.inputValues[i];
       const { name, value } = resolvedInputs[i] ?? { name: '', value: undefined };
       const probe = this.coerceBoolean(value);
+      if (this.isIncomparable(cell, probe)) {
+        return false;
+      }
       try {
-        if (!unaryTest(cell, this.buildEvalContext(name, cell, probe))) {
+        // feelin 8 returns { value, warnings }; null (no match) is falsy like false.
+        if (!unaryTest(cell, this.buildEvalContext(name, cell, probe)).value) {
           return false;
         }
       } catch (err: unknown) {

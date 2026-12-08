@@ -1,6 +1,9 @@
 const ESM_PACKAGES = [
   'dmn-moddle',
   'feelin',
+  'lezer-feel',
+  '@lezer',
+  'temporal-', // temporal-polyfill, temporal-utils, …
   'min-dash',
   'moddle',
   'moddle-xml',

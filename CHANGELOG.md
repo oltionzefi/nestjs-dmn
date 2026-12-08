@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.0
+
+### Changed
+
+- Upgraded `feelin` from 0.23 to 8.3 (a rewrite of the FEEL engine). FEEL expressions in
+  your tables, especially dates and times, may evaluate slightly differently; re-run your
+  decision tests after upgrading.
+- `feelin` 8 is ESM-only. CommonJS consumers need a Node.js version that can `require()`
+  ES modules (20.19+ / 22.12+). Jest users must transform `feelin`, `lezer-feel`,
+  `@lezer/*` and `temporal-*` (see `transformIgnorePatterns` in this repo's `jest.config.js`).
+
+### Fixed
+
+- An input whose type differs from the cell's literals (a string against `>= 80` or
+  `[50..80]`, a number against `>= "b"`) no longer matches. FEEL treats such comparisons as
+  `null`, but `feelin` 8 compared them as equal.
+
 ## 1.0.0
 
 ### Added
