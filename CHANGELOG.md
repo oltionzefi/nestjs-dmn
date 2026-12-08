@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0
+
+### Added
+
+- NestJS 12 support: the `@nestjs/common` peer range is now `^10 || ^11 || ^12`.
+- `engines.node` is `>=20.19`, the first Node.js that can `require()` the ESM-only
+  `feelin` and `dmn-moddle`. Older Node.js failed at runtime before; now the install warns.
+
+### Changed
+
+- Updated `dmn-moddle` to 12.3.
+
 ## 1.1.0
 
 ### Changed

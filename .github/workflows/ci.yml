@@ -21,12 +21,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node-version: [22, 24, 26]
-        nest: [latest]
         include:
-          # Oldest supported pair: proves Nest 11 consumers are not broken.
+          # Jest can load Nest 12 (ESM-only, uses import.meta) only on Node 24.9+,
+          # so Node 22 tests the Nest 11 line.
           - node-version: 22
             nest: 11
+          - node-version: 24
+            nest: latest
+          - node-version: 26
+            nest: latest
 
     steps:
       - name: Checkout
@@ -50,7 +53,9 @@ jobs:
         if: matrix.nest != 'latest'
         env:
           NEST: ${{ matrix.nest }}
-        run: pnpm add -D "@nestjs/common@^$NEST" "@nestjs/testing@^$NEST"
+        run: >
+          pnpm add -D "@nestjs/common@^$NEST" "@nestjs/core@^$NEST"
+          "@nestjs/testing@^$NEST" "@nestjs/config@^4"
 
       - name: Audit production dependencies
         run: pnpm audit --prod
