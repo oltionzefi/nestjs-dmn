@@ -14,8 +14,8 @@ import {
 
 import { DMN_MODULE_OPTIONS } from '../dmn.constants';
 import type {
-  ParsedDecisionTable,
   ParsedDecisions,
+  ParsedDecisionTable,
   ParsedRule,
   ResolvedDmnModuleOptions,
 } from '../interfaces';

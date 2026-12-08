@@ -6,12 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": [
-      "src/**/*.ts",
-      "test/**/*.ts",
-      "*.js",
-      "*.json"
-    ]
+    "includes": ["src/**/*.ts", "test/**/*.ts", "*.js", "*.json"]
   },
   "formatter": {
     "indentStyle": "space",
@@ -60,10 +55,7 @@
   },
   "overrides": [
     {
-      "includes": [
-        "src/services/**",
-        "src/dmn.module.ts"
-      ],
+      "includes": ["src/services/**", "src/dmn.module.ts"],
       "linter": {
         "rules": {
           "style": {

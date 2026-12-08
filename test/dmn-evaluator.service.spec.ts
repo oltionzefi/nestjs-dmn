@@ -167,7 +167,9 @@ describe('DmnEvaluatorService', () => {
   describe('configuration', () => {
     it('uses a custom labelToVariableName', async () => {
       const result = await run(
-        { labelToVariableName: (label): string => label.replace(/\s+/g, '_').toLowerCase() },
+        {
+          labelToVariableName: (label: string): string => label.replace(/\s+/g, '_').toLowerCase(),
+        },
         UNIQUE_DMN,
         { score: 60 }, // inputExpression "score" wins regardless; we just prove no regression
       );

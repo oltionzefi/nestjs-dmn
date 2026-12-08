@@ -1,6 +1,6 @@
 import {
-  DmnDecisionNotFoundError,
   DmnAmbiguousDecisionError,
+  DmnDecisionNotFoundError,
   DmnDuplicateSourceError,
   DmnError,
   DmnEvaluationError,
