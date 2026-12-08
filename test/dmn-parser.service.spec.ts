@@ -1,6 +1,6 @@
 import { Test } from '@nestjs/testing';
 
-import { DmnModule, DmnParserService, type ParsedDecisions, type DmnModuleOptions } from '../src';
+import { DmnModule, type DmnModuleOptions, DmnParserService, type ParsedDecisions } from '../src';
 import {
   AMBIGUOUS_UNIQUE_DMN,
   BROKEN_FEEL_DMN,
