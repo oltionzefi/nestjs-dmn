@@ -47,7 +47,7 @@
     "reflect-metadata": "^0.2"
   },
   "dependencies": {
-    "dmn-moddle": "^12.0.0",
+    "dmn-moddle": "^12.3.0",
     "feelin": "^8.3.1"
   },
   "devDependencies": {
@@ -61,10 +61,10 @@
     "@typescript-eslint/parser": "^8.0.0",
     "eslint": "^9.0.0",
     "eslint-config-prettier": "^10.0.0",
-    "jest": "^30.0.0",
+    "jest": "^30.5.2",
     "prettier": "^3.0.0",
     "reflect-metadata": "^0.2.0",
-    "rimraf": "^6.0.0",
+    "rimraf": "^6.1.4",
     "rxjs": "^7.8.0",
     "ts-jest": "^29.0.0",
     "typescript": "^5.0.0"
