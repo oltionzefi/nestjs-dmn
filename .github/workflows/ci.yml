@@ -66,7 +66,10 @@ jobs:
       - name: Format, lint and import order (Biome)
         run: pnpm check
 
-      - name: Type-check and build
+      - name: Type-check (src and test)
+        run: pnpm typecheck
+
+      - name: Build
         run: pnpm build
 
       - name: Test

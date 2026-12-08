@@ -42,6 +42,7 @@
     "format": "biome format",
     "format:write": "biome format --write",
     "lint": "biome lint",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "NODE_OPTIONS=--experimental-vm-modules jest",
     "prepublishOnly": "npm run clean && npm run build",
     "check": "biome check"
@@ -60,14 +61,15 @@
     "@nestjs/config": "^12.1.1",
     "@nestjs/core": "^12.6.3",
     "@nestjs/testing": "^12.6.3",
+    "@swc/core": "^1.16.30",
+    "@swc/jest": "^0.2.39",
     "@types/jest": "^30.0.0",
     "@types/node": "^22.0.0",
     "jest": "^30.5.2",
     "reflect-metadata": "^0.2.0",
     "rimraf": "^6.1.4",
     "rxjs": "^7.8.0",
-    "ts-jest": "^29.0.0",
-    "typescript": "^5.0.0"
+    "typescript": "^7.0.2"
   },
   "publishConfig": {
     "access": "public",
