@@ -1,7 +1,5 @@
-// Node 24.9+ lets Jest load ESM-only packages natively (the test script passes
-// --experimental-vm-modules). Older Node needs them compiled to CommonJS, which
-// works for feelin and dmn-moddle but not for Nest 12 (it uses import.meta),
-// so Node 22 can only test against Nest 11.
+// Node 24.9+ can load ESM packages in Jest directly. Older Node compiles them to
+// CommonJS, which Nest 12 doesn't support, so Node 22 tests use Nest 11.
 const [major, minor] = process.versions.node.split('.').map(Number);
 const nativeEsm = major > 24 || (major === 24 && minor >= 9);
 
